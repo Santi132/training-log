@@ -210,12 +210,14 @@ Work and rest rounds, run with the interval timer.
 | Exercise | Logged as | Equipment | Primary | Secondary | In the plan | Next / swaps |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Conditioning: KB swing intervals** `kb_swing_iv` | Rounds completed, plus the weight used | Kettlebell | glutes, hamstrings | core, grip, heart and lungs | A · 7 | swap: KB deadlift |
-| **Conditioning: jump rope intervals** `jump_rope_iv` | Rounds completed | Jump rope | heart and lungs, calves |  | B · 7 | swap: Cardio: stairmaster, Conditioning: elliptical intervals |
+| **Conditioning: jump rope intervals** `jump_rope_iv` | Rounds completed | Jump rope | heart and lungs, calves |  | B · 7 | swap: Conditioning: stairmaster intervals, Conditioning: elliptical intervals |
+| **Conditioning: stairmaster intervals** `stairmaster_iv` | Rounds completed | Treadmill or stairmaster | heart and lungs | calves, glutes |  |  |
 | **Conditioning: elliptical intervals** `elliptical_iv` | Rounds completed | Elliptical | heart and lungs | quads, glutes |  |  |
 | **Jump rope finisher** `jump_rope_fin` | Seconds per set | Jump rope | heart and lungs, calves |  | D · 5 |  |
 
 - **Conditioning: KB swing intervals:** Two-hand kettlebell swings in timed rounds. The hips snap forward to float the bell; the arms only guide it.
 - **Conditioning: jump rope intervals:** Jump rope in timed rounds with low, soft hops.
+- **Conditioning: stairmaster intervals:** Timed rounds on the stairmaster: step at a hard pace for the work period, then slow right down for the rest period.
 - **Conditioning: elliptical intervals:** Timed rounds on the elliptical: push the pace for the work period, then pedal easily for the rest period.
 - **Jump rope finisher:** Continuous jump rope at an easy pace.
 

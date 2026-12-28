@@ -589,7 +589,8 @@ const EXERCISES = {
   kb_complex:       { n: 'KB complex', parent: 'kb_full', track: 'load', muscles: mu(['glutes', 'quads', 'shoulders'], ['hamstrings', 'core', 'grip', 'heart and lungs']), desc: 'Five moves back to back without setting the bell down: swing, goblet squat, single-arm clean, press, reverse lunge. One round is the whole sequence.' },
   // ---- Conditioning and cardio ----
   kb_swing_iv:      { n: 'Conditioning: KB swing intervals', parent: 'conditioning', equip: 'kb', wt: 'load', alt: ['kb_deadlift'], muscles: mu(['glutes', 'hamstrings'], ['core', 'grip', 'heart and lungs']), desc: 'Two-hand kettlebell swings in timed rounds. The hips snap forward to float the bell; the arms only guide it.' },
-  jump_rope_iv:     { n: 'Conditioning: jump rope intervals', parent: 'conditioning', equip: 'rope', alt: ['stairmaster', 'elliptical_iv'], muscles: mu(['heart and lungs', 'calves']), desc: 'Jump rope in timed rounds with low, soft hops.' },
+  jump_rope_iv:     { n: 'Conditioning: jump rope intervals', parent: 'conditioning', equip: 'rope', alt: ['stairmaster_iv', 'elliptical_iv'], muscles: mu(['heart and lungs', 'calves']), desc: 'Jump rope in timed rounds with low, soft hops.' },
+  stairmaster_iv:   { n: 'Conditioning: stairmaster intervals', parent: 'conditioning', equip: 'machine', muscles: mu(['heart and lungs'], ['calves', 'glutes']), desc: 'Timed rounds on the stairmaster: step at a hard pace for the work period, then slow right down for the rest period.' },
   elliptical_iv:    { n: 'Conditioning: elliptical intervals', parent: 'conditioning', equip: 'elliptical', muscles: mu(['heart and lungs'], ['quads', 'glutes']), desc: 'Timed rounds on the elliptical: push the pace for the work period, then pedal easily for the rest period.' },
   jump_rope_fin:    { n: 'Jump rope finisher', parent: 'conditioning', track: 'time', equip: 'rope', wt: null, muscles: mu(['heart and lungs', 'calves']), desc: 'Continuous jump rope at an easy pace.' },
   cardio_walk_stair:{ n: 'Cardio: incline walk or stairmaster', parent: 'cardio', alt: ['elliptical'], desc: 'Steady Zone 2 on a treadmill incline or the stairmaster.' },
@@ -725,7 +726,11 @@ if (cur) {
   cur.done = obj(cur.done); cur.w = obj(cur.w); cur.reps = obj(cur.reps); cur.warm = obj(cur.warm); cur.pain = +cur.pain || 0; cur.loc = cur.loc || '';
   cur.wv = obj(cur.wv);   // per-set weights {slot: {set: number | null}}. Older in-progress sessions only have cur.w (text), still read as a default.
   cur.sw = obj(cur.sw);   // swapped-in variant per slot {slot: id}
-  for (const i in cur.sw) if (!exDef(cur.sw[i])) delete cur.sw[i];
+  for (const i in cur.sw) {
+    const x = SESSIONS[cur.s] && SESSIONS[cur.s].ex[i];
+    if (x) cur.sw[i] = fixId(cur.sw[i], x.id);
+    if (!exDef(cur.sw[i])) delete cur.sw[i];
+  }
 }
 
 let days = load('days', [1, 3, 5]);
@@ -789,6 +794,9 @@ const effName = (s, i) => exDef(effId(s, i)).n;
    (nm = name when logged, p = planned id when a variant was swapped in). Older entries key ex by display
    name with w as free text. They are never rewritten: recsOf() maps them through ALIAS when read. */
 const RECS = new WeakMap();
+// Stairmaster swapped in for jump rope intervals used to be saved as 'stairmaster' with its rounds in r.
+// That id counts minutes, so those records are read as the intervals exercise instead.
+function fixId(k, p) { return k === 'stairmaster' && p === 'jump_rope_iv' ? 'stairmaster_iv' : k; }
 function normRec(raw, k, v3) {
   const n = +raw.n || 0, r = Array.isArray(raw.r) ? raw.r.filter(Number.isFinite) : null;
   if (v3) return { n, r, w: Array.isArray(raw.w) ? raw.w.map(v => Number.isFinite(v) ? v : null) : null, u: raw.u === 'kg' ? 'kg' : 'lb', p: raw.p || null, nm: String(raw.nm || k), txt: typeof raw.t === 'string' ? raw.t : '' };
@@ -801,7 +809,7 @@ function recsOf(e) {
   const v3 = e.v >= 3;
   for (const [k, raw] of Object.entries(e.ex || {})) {
     if (!raw || typeof raw !== 'object') continue;
-    const id = v3 ? k : ALIAS.get(k) || '?' + k;      // '?name' = a name no exercise claims any more: still shown, never lost
+    const id = v3 ? fixId(k, raw.p) : ALIAS.get(k) || '?' + k;      // '?name' = a name no exercise claims any more: still shown, never lost
     if (!m.has(id)) m.set(id, normRec(raw, k, v3));
   }
   RECS.set(e, m);

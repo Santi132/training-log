@@ -296,7 +296,7 @@ On accessories and isolation work (face pulls, kickbacks, abduction, rows), take
 - Zone 2 on A, B or C → elliptical
 - Zone 2 on C → rower. Keep it off A and B, which already have swings or RDLs: rowing adds more hinging.
   Start with 5–10 min and see how your back feels the next day.
-- Jump rope intervals on B → stairmaster or elliptical intervals
+- Jump rope intervals on B → stairmaster intervals or elliptical intervals
 
 Do cardio **after** lifting so your strength work isn't fatigued. On a 3-day week with no Session D, add
 3–4 rounds of the KB complex at the end of Session C, before the incline walk.
