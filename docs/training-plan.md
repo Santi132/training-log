@@ -2,7 +2,8 @@
 
 **Goals (in order):** strength, stability, then flexibility/mobility. Glute and leg development is the main focus.
 **Frequency:** at least 3 days a week, aiming for 4
-**Equipment:** dumbbells, barbell, kettlebells, cable machine, jump rope, stairmaster or treadmill
+**Equipment:** dumbbells, barbell, kettlebells, cable machine, jump rope, stairmaster or treadmill,
+elliptical, rower
 **Starting point:** 5 strict pull-ups, 35 push-ups, 3 × 12 pike push-ups
 **Areas to protect:** lower back, slight knee pain, cervical and thoracic pain
 
@@ -32,7 +33,7 @@
 - **Box goblet squats** let you control depth. Start at a depth that doesn't hurt and lower the box over time.
 - **Knee-strengthening accessories:** tibialis raises, slow eccentric step-downs, and Spanish squats or
   wall sits (isometric holds that often reduce knee pain).
-- **Jump rope:** low hops, soft landings, short bouts. Swap in stairmaster time if your knees complain.
+- **Jump rope:** low hops, soft landings, short bouts. Swap in stairmaster or elliptical time if your knees complain.
 
 ### Neck and upper back
 
@@ -166,7 +167,7 @@ lowering, 1s pause, 1s lifting. **RIR** = reps in reserve, meaning how many more
 | 5  | **Cable pull-through**                                   | 3 × 12–15              | Glute lockout, little load on the spine                        |
 | 6A | **Hanging knee raise** (to leg raise)                    | 3 × 8–12               | Slow, no swinging. Shoulders active.                           |
 | 6B | **Pallof press**                                         | 3 × 10/side            | Anti-rotation                                                  |
-| 7  | **Conditioning:** jump rope intervals                    | 6–8 × 30s on / 30s off | Low, soft hops. Swap for stairmaster if knees complain.        |
+| 7  | **Conditioning:** jump rope intervals                    | 6–8 × 30s on / 30s off | Low, soft hops. Swap for stairmaster or elliptical if knees complain.        |
 | 8  | **Cardio:** stairmaster                                  | 10 min                 | Zone 2                                                         |
 | 9  | **Cool-down:** thoracic open books + doorway pec stretch | 2 min each             |                                                                |
 
@@ -289,6 +290,13 @@ On accessories and isolation work (face pulls, kickbacks, abduction, rows), take
 | KB swing intervals                  | Session A            | 8–10 rounds (\~10 min) |
 | KB complexes                        | Session D            | 4–5 rounds          |
 | Optional                            | Walk on rest days    | As much as you like |
+
+**Cardio swaps** (same minutes or rounds as the exercise they replace):
+
+- Zone 2 on A, B or C → elliptical
+- Zone 2 on C → rower. Keep it off A and B, which already have swings or RDLs: rowing adds more hinging.
+  Start with 5–10 min and see how your back feels the next day.
+- Jump rope intervals on B → stairmaster or elliptical intervals
 
 Do cardio **after** lifting so your strength work isn't fatigued. On a 3-day week with no Session D, add
 3–4 rounds of the KB complex at the end of Session C, before the incline walk.

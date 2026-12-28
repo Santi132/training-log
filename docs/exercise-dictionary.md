@@ -210,11 +210,13 @@ Work and rest rounds, run with the interval timer.
 | Exercise | Logged as | Equipment | Primary | Secondary | In the plan | Next / swaps |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Conditioning: KB swing intervals** `kb_swing_iv` | Rounds completed, plus the weight used | Kettlebell | glutes, hamstrings | core, grip, heart and lungs | A · 7 | swap: KB deadlift |
-| **Conditioning: jump rope intervals** `jump_rope_iv` | Rounds completed | Jump rope | heart and lungs, calves |  | B · 7 | swap: Cardio: stairmaster |
+| **Conditioning: jump rope intervals** `jump_rope_iv` | Rounds completed | Jump rope | heart and lungs, calves |  | B · 7 | swap: Cardio: stairmaster, Conditioning: elliptical intervals |
+| **Conditioning: elliptical intervals** `elliptical_iv` | Rounds completed | Elliptical | heart and lungs | quads, glutes |  |  |
 | **Jump rope finisher** `jump_rope_fin` | Seconds per set | Jump rope | heart and lungs, calves |  | D · 5 |  |
 
 - **Conditioning: KB swing intervals:** Two-hand kettlebell swings in timed rounds. The hips snap forward to float the bell; the arms only guide it.
 - **Conditioning: jump rope intervals:** Jump rope in timed rounds with low, soft hops.
+- **Conditioning: elliptical intervals:** Timed rounds on the elliptical: push the pace for the work period, then pedal easily for the rest period.
 - **Jump rope finisher:** Continuous jump rope at an easy pace.
 
 ## Zone 2 cardio
@@ -223,13 +225,17 @@ Steady, easy-paced cardio: you can talk in full sentences.
 
 | Exercise | Logged as | Equipment | Primary | Secondary | In the plan | Next / swaps |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Cardio: incline walk or stairmaster** `cardio_walk_stair` | Minutes, optional level | Treadmill or stairmaster | heart and lungs | calves, glutes | A · 8 |  |
-| **Cardio: stairmaster** `stairmaster` | Minutes, optional level | Treadmill or stairmaster | heart and lungs | calves, glutes | B · 8 |  |
-| **Cardio: incline walk** `incline_walk` | Minutes, optional level | Treadmill or stairmaster | heart and lungs | calves, glutes | C · 8 |  |
+| **Cardio: incline walk or stairmaster** `cardio_walk_stair` | Minutes, optional level | Treadmill or stairmaster | heart and lungs | calves, glutes | A · 8 | swap: Cardio: elliptical |
+| **Cardio: stairmaster** `stairmaster` | Minutes, optional level | Treadmill or stairmaster | heart and lungs | calves, glutes | B · 8 | swap: Cardio: elliptical |
+| **Cardio: incline walk** `incline_walk` | Minutes, optional level | Treadmill or stairmaster | heart and lungs | calves, glutes | C · 8 | swap: Cardio: elliptical, Cardio: rower |
+| **Cardio: elliptical** `elliptical` | Minutes, optional level | Elliptical | heart and lungs | quads, glutes |  |  |
+| **Cardio: rower** `rower` | Minutes, optional level | Rower | heart and lungs | upper back, quads, hamstrings, glutes |  |  |
 
 - **Cardio: incline walk or stairmaster:** Steady Zone 2 on a treadmill incline or the stairmaster.
 - **Cardio: stairmaster:** Steady Zone 2 on the stairmaster.
 - **Cardio: incline walk:** Steady Zone 2 walking on a treadmill incline.
+- **Cardio: elliptical:** Steady Zone 2 on the elliptical.
+- **Cardio: rower:** Steady Zone 2 on the rower. Push with the legs, swing the torso back slightly, then pull the handle to your lower ribs. Reverse the order on the way forward.
 
 ## Mobility and cool-down
 

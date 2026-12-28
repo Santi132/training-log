@@ -1,6 +1,6 @@
 // Bump V on every release: install pre-caches the new shell, activate drops old caches.
 // Stale-while-revalidate means a deployed change shows up on the *second* launch.
-const V = 'tl-v7';
+const V = 'tl-v8';
 const SHELL = ['./', 'index.html', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

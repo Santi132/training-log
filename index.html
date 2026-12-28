@@ -511,7 +511,7 @@ const TRACK = {
 };
 const MUSCLES = ['glutes', 'quads', 'hamstrings', 'adductors', 'calves', 'hip flexors', 'core', 'obliques', 'lower back',
   'lats', 'upper back', 'rear delts', 'rotator cuff', 'shoulders', 'chest', 'triceps', 'biceps', 'grip', 'heart and lungs'];
-const EQUIP = { bw: 'Bodyweight', kb: 'Kettlebell', db: 'Dumbbells', bb: 'Barbell', cable: 'Cable', rope: 'Jump rope', machine: 'Treadmill or stairmaster', plate: 'Plate or weighted vest', none: 'None' };
+const EQUIP = { bw: 'Bodyweight', kb: 'Kettlebell', db: 'Dumbbells', bb: 'Barbell', cable: 'Cable', rope: 'Jump rope', machine: 'Treadmill or stairmaster', elliptical: 'Elliptical', rower: 'Rower', plate: 'Plate or weighted vest', none: 'None' };
 const mu = (primary, secondary = []) => ({ primary, secondary });
 const EXERCISES = {
   // ---- Families ----
@@ -589,11 +589,14 @@ const EXERCISES = {
   kb_complex:       { n: 'KB complex', parent: 'kb_full', track: 'load', muscles: mu(['glutes', 'quads', 'shoulders'], ['hamstrings', 'core', 'grip', 'heart and lungs']), desc: 'Five moves back to back without setting the bell down: swing, goblet squat, single-arm clean, press, reverse lunge. One round is the whole sequence.' },
   // ---- Conditioning and cardio ----
   kb_swing_iv:      { n: 'Conditioning: KB swing intervals', parent: 'conditioning', equip: 'kb', wt: 'load', alt: ['kb_deadlift'], muscles: mu(['glutes', 'hamstrings'], ['core', 'grip', 'heart and lungs']), desc: 'Two-hand kettlebell swings in timed rounds. The hips snap forward to float the bell; the arms only guide it.' },
-  jump_rope_iv:     { n: 'Conditioning: jump rope intervals', parent: 'conditioning', equip: 'rope', alt: ['stairmaster'], muscles: mu(['heart and lungs', 'calves']), desc: 'Jump rope in timed rounds with low, soft hops.' },
+  jump_rope_iv:     { n: 'Conditioning: jump rope intervals', parent: 'conditioning', equip: 'rope', alt: ['stairmaster', 'elliptical_iv'], muscles: mu(['heart and lungs', 'calves']), desc: 'Jump rope in timed rounds with low, soft hops.' },
+  elliptical_iv:    { n: 'Conditioning: elliptical intervals', parent: 'conditioning', equip: 'elliptical', muscles: mu(['heart and lungs'], ['quads', 'glutes']), desc: 'Timed rounds on the elliptical: push the pace for the work period, then pedal easily for the rest period.' },
   jump_rope_fin:    { n: 'Jump rope finisher', parent: 'conditioning', track: 'time', equip: 'rope', wt: null, muscles: mu(['heart and lungs', 'calves']), desc: 'Continuous jump rope at an easy pace.' },
-  cardio_walk_stair:{ n: 'Cardio: incline walk or stairmaster', parent: 'cardio', desc: 'Steady Zone 2 on a treadmill incline or the stairmaster.' },
-  stairmaster:      { n: 'Cardio: stairmaster', parent: 'cardio', desc: 'Steady Zone 2 on the stairmaster.' },
-  incline_walk:     { n: 'Cardio: incline walk', parent: 'cardio', desc: 'Steady Zone 2 walking on a treadmill incline.' },
+  cardio_walk_stair:{ n: 'Cardio: incline walk or stairmaster', parent: 'cardio', alt: ['elliptical'], desc: 'Steady Zone 2 on a treadmill incline or the stairmaster.' },
+  stairmaster:      { n: 'Cardio: stairmaster', parent: 'cardio', alt: ['elliptical'], desc: 'Steady Zone 2 on the stairmaster.' },
+  incline_walk:     { n: 'Cardio: incline walk', parent: 'cardio', alt: ['elliptical', 'rower'], desc: 'Steady Zone 2 walking on a treadmill incline.' },
+  elliptical:       { n: 'Cardio: elliptical', parent: 'cardio', equip: 'elliptical', muscles: mu(['heart and lungs'], ['quads', 'glutes']), desc: 'Steady Zone 2 on the elliptical.' },
+  rower:            { n: 'Cardio: rower', parent: 'cardio', equip: 'rower', muscles: mu(['heart and lungs'], ['upper back', 'quads', 'hamstrings', 'glutes']), desc: 'Steady Zone 2 on the rower. Push with the legs, swing the torso back slightly, then pull the handle to your lower ribs. Reverse the order on the way forward.' },
   // ---- Mobility and cool-downs ----
   cool_a:           { n: 'Cool-down: couch stretch + deep squat hold', parent: 'mobility', muscles: mu(['hip flexors', 'quads'], ['calves']), desc: 'Couch stretch: back knee down by a wall or bench with the shin up behind you, glute squeezed. Then sit in a supported deep squat.' },
   cool_b:           { n: 'Cool-down: open books + doorway pec stretch', parent: 'mobility', muscles: mu(['upper back', 'chest']), desc: 'Open books: lie on your side, knees bent, and rotate the top arm open toward the floor behind you. Then stretch the chest in a doorway.' },
@@ -650,7 +653,7 @@ const SESSIONS = {
     { k: '5', id: 'pull_through', sets: 3, reps: '12–15', rx: [12, 15], note: 'Glute lockout, little load on the spine.' },
     { k: '6A', id: 'hanging_knee_raise', sets: 3, reps: '8–12', rx: [8, 12], note: 'Slow, no swinging. Shoulders active. Progress to leg raise.' },
     { k: '6B', id: 'pallof', sets: 3, reps: '10/side', rx: [10], note: 'Anti-rotation.' },
-    { k: '7', id: 'jump_rope_iv', sets: 1, reps: '6–8 × 30s on/off', rx: [6, 8], note: 'Low, soft hops. Swap for stairmaster if knees complain.', iv: { w: 30, r: 30, log: 'rounds' } },
+    { k: '7', id: 'jump_rope_iv', sets: 1, reps: '6–8 × 30s on/off', rx: [6, 8], note: 'Low, soft hops. Swap for stairmaster or elliptical if knees complain.', iv: { w: 30, r: 30, log: 'rounds' } },
     { k: '8', id: 'stairmaster', sets: 1, reps: '10 min', rx: [10], note: 'Zone 2.' },
     { k: '9', id: 'cool_b', sets: 1, reps: '2 min each' },
   ]},
@@ -666,7 +669,7 @@ const SESSIONS = {
     { k: '7', id: 'knee_care', sets: 2, reps: '8/side or 30–45s', rx: [8], nn: 1 },
     { k: '', id: 'fe_pike', sets: 3, reps: '6–10', rx: [6, 10], note: 'Busy 2-day weeks only (A + C).', opt: 1 },
     { k: '', id: 'kb_complex', sets: 4, reps: '3–4 rounds', note: '3-day weeks with no Session D: do it here, before the incline walk.', opt: 1, iv: { w: 0, r: 90, log: 'sets' } },
-    { k: '8', id: 'incline_walk', sets: 1, reps: '15 min', rx: [15], note: 'Zone 2.' },
+    { k: '8', id: 'incline_walk', sets: 1, reps: '15 min', rx: [15], note: 'Zone 2. If you swap to the rower, start with 5–10 min and see how your back feels the next day.' },
     { k: '9', id: 'cool_c', sets: 1, reps: '1 min/side each' },
   ]},
   D: { name: 'Conditioning + glutes/stability', ex: [
